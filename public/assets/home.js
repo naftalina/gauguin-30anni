@@ -32,7 +32,15 @@
     var hhmm = function(m){ return pad(Math.floor(m/60)) + ':' + pad(m%60); };
     var isoGiorno = function(d){ return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()); };
     var aFerie = function(iso){ return !!CFG.vacFrom && iso >= CFG.vacFrom && iso <= CFG.vacTo; };
-    var chiusoIl = function(d){ return chiusi.indexOf(d.getDay()) !== -1 || aFerie(isoGiorno(d)); };
+    var lista = function(v){ return Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v).map(function(k){ return v[k]; }) : []); };
+    var apertiExtra = lista(CFG.apertiExtra), chiusiExtra = lista(CFG.chiusiExtra);
+    // Stesso ordine del plugin ordini: ferie, chiusure straordinarie, aperture straordinarie, giorno fisso.
+    var chiusoIl = function(d){
+      var iso = isoGiorno(d);
+      if (aFerie(iso) || chiusiExtra.indexOf(iso) !== -1) return true;
+      if (apertiExtra.indexOf(iso) !== -1) return false;
+      return chiusi.indexOf(d.getDay()) !== -1;
+    };
 
     // Su telefono la .coda e' nascosta: la .parola deve bastare da sola.
     function aggiorna(){

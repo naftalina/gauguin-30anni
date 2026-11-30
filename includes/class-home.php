@@ -122,12 +122,20 @@ class GX30_Home {
 
         $vac = function_exists('gauguin_vacation_notice') ? gauguin_vacation_notice() : null;
 
+        // Aperture/chiusure straordinarie del plugin ordini (es. aperti martedi' 8 dicembre).
+        $extra = function ($m) {
+            return (class_exists('Gauguin_Orders') && method_exists('Gauguin_Orders', $m))
+                ? array_values(array_map('strval', (array) Gauguin_Orders::$m())) : [];
+        };
+
         return [
             'open'    => $mins(GX30_Settings::get('schema_open')),
             'close'   => $mins(GX30_Settings::get('schema_close')),
             'closed'  => array_values(array_map('intval', $closed)),
             'vacFrom' => $vac ? (string) $vac['from'] : '',
             'vacTo'   => $vac ? (string) $vac['to'] : '',
+            'apertiExtra' => $extra('get_extra_open_dates'),
+            'chiusiExtra' => $extra('get_extra_closed_dates'),
             'lat'     => trim((string) GX30_Settings::get('schema_lat')),
             'lng'     => trim((string) GX30_Settings::get('schema_lng')),
             'ricordo' => esc_url_raw(rest_url('gauguin30/v1/ricordo-casuale')),
