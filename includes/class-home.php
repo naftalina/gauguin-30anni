@@ -263,6 +263,9 @@ class GX30_Home {
     <a class="b-pieno" href="#gauguin-order"><?php echo $ico_ordina; ?> Ordina d'asporto</a>
     <a class="b-vuoto" href="#gauguin-reservation"><?php echo $ico_prenota; ?> Prenota un tavolo</a>
   </div>
+  <?php if (class_exists('Gauguin_Survey') && defined('Gauguin_Survey::INVITE_TEXT')): // sondaggio «E adesso?» del plugin ordini ?>
+  <p class="invito-sondaggio"><a href="<?php echo esc_url(Gauguin_Survey::page_url()); ?>"><?php echo esc_html(Gauguin_Survey::INVITE_TEXT); ?></a></p>
+  <?php endif; ?>
   <div class="servizio">
     <a href="<?php echo $menu; ?>">Il menu</a>
     <?php if ($phone): ?><a href="tel:<?php echo esc_attr($tel); ?>"><?php echo esc_html($phone); ?></a><?php endif; ?>

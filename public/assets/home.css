@@ -70,6 +70,10 @@ body.gh-body{margin:0;background:var(--notte);overflow-x:hidden;-webkit-text-siz
 .azioni svg,.barra-basso svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 
+/* Invito al sondaggio «E adesso?»: una riga sotto i bottoni, non un'altra striscia. */
+.invito-sondaggio{position:relative;z-index:2;margin:16px 0 0;font-size:15px;line-height:1.35;}
+.gh .invito-sondaggio a{color:var(--ottone);border-bottom:1px solid rgba(217,164,65,.45);padding-bottom:1px;}
+.gh .invito-sondaggio a:hover{color:#fff;border-color:#fff;}
 .servizio{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;
   font-size:14.5px;color:#D6CCC2;}
 .gh .servizio a{border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;}
@@ -236,7 +240,9 @@ body.gh-body{margin:0;background:var(--notte);overflow-x:hidden;-webkit-text-siz
   .sottotitolo{font-size:16px;margin-top:14px;}
   .azioni{margin-top:22px;gap:10px;}
   .gh .azioni a{flex:1 1 100%;max-width:none;min-height:56px;}
-  .servizio{gap:6px 18px;margin-top:18px;}
+  .invito-sondaggio{margin-top:14px;font-size:14.5px;}
+  .gh .invito-sondaggio a{display:inline-block;padding:6px 0 2px;}   /* dito, non mouse */
+  .servizio{gap:6px 18px;margin-top:14px;}
   .gh .servizio a{padding:9px 0;}            /* dito, non mouse */
   .pratico{gap:6px 18px;padding:16px var(--pad);font-size:14px;}
   .banda .foto{min-height:clamp(230px,34svh,320px);}
