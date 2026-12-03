@@ -71,9 +71,17 @@ body.gh-body{margin:0;background:var(--notte);overflow-x:hidden;-webkit-text-siz
   stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 
 /* Invito al sondaggio «E adesso?»: una riga sotto i bottoni, non un'altra striscia. */
-.invito-sondaggio{position:relative;z-index:2;margin:16px 0 0;font-size:15px;line-height:1.35;}
-.gh .invito-sondaggio a{color:var(--ottone);border-bottom:1px solid rgba(217,164,65,.45);padding-bottom:1px;}
-.gh .invito-sondaggio a:hover{color:#fff;border-color:#fff;}
+.invito-sondaggio{position:relative;z-index:2;margin:18px 0 0;font-size:16px;line-height:1.35;}
+.gh .invito-sondaggio a{display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;
+  border:1.5px solid var(--ottone);background:rgba(18,16,14,.62);backdrop-filter:blur(6px);
+  color:#F4D488;font-weight:700;letter-spacing:.01em;box-shadow:0 6px 22px rgba(0,0,0,.35);
+  transition:background .2s ease,color .2s ease;}
+.gh .invito-sondaggio a::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--ottone);
+  box-shadow:0 0 0 0 rgba(217,164,65,.7);animation:gx-invito 2.2s ease-out infinite;}
+.gh .invito-sondaggio a:hover{background:var(--ottone);color:#12100e;}
+.gh .invito-sondaggio a:hover::before{background:#12100e;}
+@keyframes gx-invito{0%{box-shadow:0 0 0 0 rgba(217,164,65,.7);}70%,100%{box-shadow:0 0 0 9px rgba(217,164,65,0);}}
+@media (prefers-reduced-motion:reduce){ .gh .invito-sondaggio a::before{animation:none;} }
 .servizio{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;
   font-size:14.5px;color:#D6CCC2;}
 .gh .servizio a{border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px;}
@@ -240,8 +248,8 @@ body.gh-body{margin:0;background:var(--notte);overflow-x:hidden;-webkit-text-siz
   .sottotitolo{font-size:16px;margin-top:14px;}
   .azioni{margin-top:22px;gap:10px;}
   .gh .azioni a{flex:1 1 100%;max-width:none;min-height:56px;}
-  .invito-sondaggio{margin-top:14px;font-size:14.5px;}
-  .gh .invito-sondaggio a{display:inline-block;padding:6px 0 2px;}   /* dito, non mouse */
+  .invito-sondaggio{margin-top:14px;font-size:15px;}
+  .gh .invito-sondaggio a{display:flex;justify-content:center;text-align:center;padding:12px 14px;}
   .servizio{gap:6px 18px;margin-top:14px;}
   .gh .servizio a{padding:9px 0;}            /* dito, non mouse */
   .pratico{gap:6px 18px;padding:16px var(--pad);font-size:14px;}
