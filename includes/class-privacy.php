@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) exit;
 class GX30_Privacy {
 
     const SLUG    = 'privacy-cookie-policy';
-    const UPDATED = '9 novembre 2026'; // data fissa: cambiarla solo quando cambia il testo
+    const UPDATED = '3 dicembre 2026'; // data fissa: cambiarla solo quando cambia il testo
 
     private static $instance = null;
 
@@ -85,7 +85,7 @@ class GX30_Privacy {
   <header class="legale-testa">
     <p class="occhiello">Informativa</p>
     <h1>Privacy <em>e cookie</em></h1>
-    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente pubblicità, niente statistiche di terzi.</p>
+    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente statistiche di terzi, e offerte via email solo se ce lo chiedi tu.</p>
     <p class="legale-data">Aggiornata il <?php echo esc_html(self::UPDATED); ?></p>
   </header>
 
@@ -150,9 +150,26 @@ class GX30_Privacy {
           <dt>Per quanto</dt><dd>Al massimo 2 anni, poi le risposte si cancellano da sole. Se vuoi toglierle prima, basta una mail.</dd>
         </dl>
       </div>
+      <div class="voce" id="recensioni">
+        <h3>La richiesta di recensione</h3>
+        <p>Il giorno dopo un ordine o una prenotazione accettati ti mandiamo una sola email per chiederti com'è andata e, se ti va, una recensione su Google. Per farlo teniamo nome, email, numero di visite e data dell'ultima.</p>
+        <dl>
+          <dt>Perché</dt><dd>Sapere com'è andata e farci conoscere da chi cerca un locale.</dd>
+          <dt>Base giuridica</dt><dd>Il nostro legittimo interesse verso chi è già nostro cliente (art. 6.1.f GDPR, art. 130 c. 4 Codice privacy). Al massimo una ogni quattro mesi, e in ogni email c'è il link per non riceverne più.</dd>
+          <dt>Per quanto</dt><dd>2 anni dall'ultima visita, poi si cancellano da soli.</dd>
+        </dl>
+      </div>
+      <div class="voce" id="offerte">
+        <h3>Le offerte via email</h3>
+        <p>Solo se spunti la casella «mandatemi un'offerta» quando ordini o prenoti. Se non torni da un po' ti scriviamo per invitarti, a volte con un piccolo omaggio: al massimo una email ogni due mesi.</p>
+        <dl>
+          <dt>Base giuridica</dt><dd>Il tuo consenso (art. 6.1.a GDPR), che ritiri quando vuoi con il link in fondo a ogni email o scrivendoci.</dd>
+          <dt>Per quanto</dt><dd>2 anni dall'ultima visita, o finché non ritiri il consenso.</dd>
+        </dl>
+      </div>
       <div class="voce">
         <h3>Se ci scrivi o ci chiami</h3>
-        <p>Usiamo i tuoi recapiti solo per risponderti. Le email di conferma e di avviso che ricevi riguardano solo il tuo ordine o la tua prenotazione: <strong>niente newsletter, niente pubblicità</strong>.</p>
+        <p>Usiamo i tuoi recapiti solo per risponderti. Oltre alle conferme di ordini e prenotazioni ricevi solo le due email descritte qui sopra: <strong>niente newsletter</strong>, niente liste vendute o comprate.</p>
       </div>
     </div>
   </section>
