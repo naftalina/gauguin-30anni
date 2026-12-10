@@ -134,16 +134,16 @@ class GX30_Privacy {
       </div>
       <div class="voce" id="buoni">
         <h3>I buoni regalo</h3>
-        <p>Nome ed email di chi compra il buono e, solo se li scrivi, il nome e l'email di chi lo riceve e il messaggio sul buono. Teniamo anche il codice, l'importo, quanto ne è stato speso e quando. Insieme all'acquisto registriamo l'indirizzo IP da cui arriva.</p>
+        <p>Nome, email e telefono di chi compra il buono e, solo se li scrivi, il nome e l'email di chi lo riceve e il messaggio sul buono. Teniamo anche il codice, l'importo, quanto ne è stato speso e quando. Insieme all'acquisto registriamo l'indirizzo IP da cui arriva.</p>
         <dl>
           <dt>Perché</dt><dd>Mandare il buono via email, riconoscerlo in cassa e scalare quello che si spende. L'IP serve soltanto a bloccare gli acquisti automatici e ripetuti.</dd>
           <dt>Base giuridica</dt><dd>Esecuzione del contratto (art. 6.1.b GDPR); per l'IP, il nostro interesse a proteggere il sito (art. 6.1.f GDPR).</dd>
-          <dt>Per quanto</dt><dd>Fino a 2 anni dopo la scadenza del buono, poi nomi, email e messaggio si cancellano da soli. Codice e importi restano per la contabilità. Gli acquisti non pagati si cancellano dopo 7 giorni.</dd>
+          <dt>Per quanto</dt><dd>Fino a 2 anni dopo la scadenza del buono, poi nomi, email, telefono e messaggio si cancellano da soli. Codice e importi restano per la contabilità. Gli acquisti non pagati si cancellano dopo 7 giorni.</dd>
         </dl>
       </div>
       <div class="voce" id="gruppi">
         <h3>Le richieste per feste e gruppi</h3>
-        <p>Nome, telefono, email se la scrivi, giorno, numero di persone, l'occasione e le note che ci lasci. Registriamo anche l'indirizzo IP da cui arriva la richiesta.</p>
+        <p>Nome, telefono, email, giorno, numero di persone, l'occasione e le note che ci lasci. Registriamo anche l'indirizzo IP da cui arriva la richiesta.</p>
         <dl>
           <dt>Perché</dt><dd>Richiamarti per organizzare la festa. L'IP serve soltanto a bloccare gli invii automatici e ripetuti.</dd>
           <dt>Base giuridica</dt><dd>Misure precontrattuali su tua richiesta (art. 6.1.b GDPR); per l'IP, il nostro interesse a proteggere il sito (art. 6.1.f GDPR).</dd>
