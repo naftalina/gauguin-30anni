@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) exit;
 class GX30_Privacy {
 
     const SLUG    = 'privacy-cookie-policy';
-    const UPDATED = '3 dicembre 2026'; // data fissa: cambiarla solo quando cambia il testo
+    const UPDATED = '10 dicembre 2026'; // data fissa: cambiarla solo quando cambia il testo
 
     private static $instance = null;
 
@@ -85,7 +85,7 @@ class GX30_Privacy {
   <header class="legale-testa">
     <p class="occhiello">Informativa</p>
     <h1>Privacy <em>e cookie</em></h1>
-    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente statistiche di terzi, e offerte via email solo se ce lo chiedi tu.</p>
+    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, compri un buono regalo, ci chiedi una festa, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente statistiche di terzi, e offerte via email solo se ce lo chiedi tu.</p>
     <p class="legale-data">Aggiornata il <?php echo esc_html(self::UPDATED); ?></p>
   </header>
 
@@ -132,6 +132,24 @@ class GX30_Privacy {
           <dt>Approfondisci</dt><dd><a href="https://stripe.com/it/privacy" target="_blank" rel="noopener">Informativa di Stripe</a></dd>
         </dl>
       </div>
+      <div class="voce" id="buoni">
+        <h3>I buoni regalo</h3>
+        <p>Nome ed email di chi compra il buono e, solo se li scrivi, il nome e l'email di chi lo riceve e il messaggio sul buono. Teniamo anche il codice, l'importo, quanto ne è stato speso e quando. Insieme all'acquisto registriamo l'indirizzo IP da cui arriva.</p>
+        <dl>
+          <dt>Perché</dt><dd>Mandare il buono via email, riconoscerlo in cassa e scalare quello che si spende. L'IP serve soltanto a bloccare gli acquisti automatici e ripetuti.</dd>
+          <dt>Base giuridica</dt><dd>Esecuzione del contratto (art. 6.1.b GDPR); per l'IP, il nostro interesse a proteggere il sito (art. 6.1.f GDPR).</dd>
+          <dt>Per quanto</dt><dd>Fino a 2 anni dopo la scadenza del buono, poi nomi, email e messaggio si cancellano da soli. Codice e importi restano per la contabilità. Gli acquisti non pagati si cancellano dopo 7 giorni.</dd>
+        </dl>
+      </div>
+      <div class="voce" id="gruppi">
+        <h3>Le richieste per feste e gruppi</h3>
+        <p>Nome, telefono, email se la scrivi, giorno, numero di persone, l'occasione e le note che ci lasci. Registriamo anche l'indirizzo IP da cui arriva la richiesta.</p>
+        <dl>
+          <dt>Perché</dt><dd>Richiamarti per organizzare la festa. L'IP serve soltanto a bloccare gli invii automatici e ripetuti.</dd>
+          <dt>Base giuridica</dt><dd>Misure precontrattuali su tua richiesta (art. 6.1.b GDPR); per l'IP, il nostro interesse a proteggere il sito (art. 6.1.f GDPR).</dd>
+          <dt>Per quanto</dt><dd>Un anno dopo la data della festa, poi si cancellano da sole.</dd>
+        </dl>
+      </div>
       <div class="voce">
         <h3>I ricordi</h3>
         <p>Il nome e il testo che scegli di mandarci dal modulo «Lascia il tuo ricordo».</p>
@@ -169,7 +187,7 @@ class GX30_Privacy {
       </div>
       <div class="voce">
         <h3>Se ci scrivi o ci chiami</h3>
-        <p>Usiamo i tuoi recapiti solo per risponderti. Oltre alle conferme di ordini e prenotazioni ricevi solo le due email descritte qui sopra: <strong>niente newsletter</strong>, niente liste vendute o comprate.</p>
+        <p>Usiamo i tuoi recapiti solo per risponderti. Oltre alle conferme di ordini e prenotazioni e alle email dei buoni regalo ricevi solo le due email descritte qui sopra: <strong>niente newsletter</strong>, niente liste vendute o comprate.</p>
       </div>
     </div>
   </section>

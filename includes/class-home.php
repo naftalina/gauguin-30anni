@@ -268,6 +268,8 @@ class GX30_Home {
   <?php endif; ?>
   <div class="servizio">
     <a href="<?php echo $menu; ?>">Il menu</a>
+    <?php if (class_exists('Gauguin_Gift_Cards')): // pagine del plugin ordini, solo se c'è la versione che le disegna ?><a href="<?php echo esc_url(Gauguin_Gift_Cards::page_url()); ?>">Buoni regalo</a><?php endif; ?>
+    <?php if (class_exists('Gauguin_Groups')): ?><a href="<?php echo esc_url(Gauguin_Groups::page_url()); ?>">Feste e gruppi</a><?php endif; ?>
     <?php if ($phone): ?><a href="tel:<?php echo esc_attr($tel); ?>"><?php echo esc_html($phone); ?></a><?php endif; ?>
     <?php if ($maps): ?><a class="mappa" href="<?php echo esc_url($maps); ?>" target="_blank" rel="noopener">Come arrivare</a><?php endif; ?>
   </div>
