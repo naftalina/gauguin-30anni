@@ -165,6 +165,29 @@ class GX30_Home {
     }
 
     /**
+     * Foto della libreria Media nelle fasce (srcset di WordPress); se l'URL non
+     * è più nella libreria si usa così com'è.
+     */
+    private static function media_photo($url, $alt) {
+        $key = 'gx30_att_' . md5($url);
+        $id  = get_transient($key);
+        if ($id === false) {
+            $id = (int) attachment_url_to_postid($url);
+            set_transient($key, $id, DAY_IN_SECONDS);
+        }
+        if ((int) $id) {
+            echo wp_get_attachment_image((int) $id, 'large', false, [
+                'loading'  => 'lazy',
+                'decoding' => 'async',
+                'sizes'    => '(min-width: 900px) 50vw, 100vw',
+                'alt'      => $alt,
+            ]);
+            return;
+        }
+        printf('<img loading="lazy" decoding="async" src="%s" alt="%s">', esc_url($url), esc_attr($alt));
+    }
+
+    /**
      * Striscia di foto dalla libreria Media (campo «Galleria della home»).
      * Si scorre col dito; un tocco apre la foto grande nel <dialog>.
      * Le misure ridotte le sceglie WP via srcset: sul telefono scarica poco.
@@ -310,6 +333,30 @@ class GX30_Home {
     <a class="vai" href="<?php echo $menu; ?>">Tutto il menu →</a>
   </div>
 </section>
+
+<?php if (class_exists('Gauguin_Groups')): // pagine del plugin ordini (1.31+) ?>
+<section class="banda rovescia appare">
+  <div class="foto"><?php self::media_photo('https://www.gauguin.it/wp-content/uploads/2024/06/Gaugen-136-scaled.jpg', 'La sala del Gauguin con una lunga tavolata piena'); ?></div>
+  <div class="parole">
+    <p class="occhiello">Feste e gruppi</p>
+    <h2>La tavolata<br><em>la prepariamo noi</em></h2>
+    <p>Compleanni, cene aziendali, squadre, lauree o solo tanti amici. Dicci quando e quanti siete: ti richiamiamo e il menu lo decidiamo insieme.</p>
+    <a class="vai" href="<?php echo esc_url(Gauguin_Groups::page_url()); ?>">Chiedi una data →</a>
+  </div>
+</section>
+<?php endif; ?>
+
+<?php if (class_exists('Gauguin_Gift_Cards')): ?>
+<section class="banda appare">
+  <div class="foto"><?php self::media_photo('https://www.gauguin.it/wp-content/uploads/2024/06/Gaugen-116-scaled.jpg', 'Due birre alla spina appena servite, pronte per un brindisi'); ?></div>
+  <div class="parole">
+    <p class="occhiello">Buoni regalo</p>
+    <h2>Regala<br><em>una serata</em></h2>
+    <p>Scegli tu la cifra, paghi online e il buono arriva subito via email, pronto da stampare o da girare. Vale un anno e si spende anche in più volte.</p>
+    <a class="vai" href="<?php echo esc_url(Gauguin_Gift_Cards::page_url()); ?>">Regala un buono →</a>
+  </div>
+</section>
+<?php endif; ?>
 
 <section class="storia appare">
   <div class="dentro">
