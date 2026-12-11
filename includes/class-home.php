@@ -165,6 +165,15 @@ class GX30_Home {
     }
 
     /**
+     * Buoni regalo visibili sul sito? Li accende e spegne il plugin ordini
+     * (Gauguin → Buoni regalo); un plugin ordini senza l'interruttore = spenti.
+     */
+    public static function buoni_on() {
+        return class_exists('Gauguin_Gift_Cards') && method_exists('Gauguin_Gift_Cards', 'is_public')
+            && Gauguin_Gift_Cards::is_public();
+    }
+
+    /**
      * Foto della libreria Media nelle fasce (srcset di WordPress); se l'URL non
      * è più nella libreria si usa così com'è.
      */
@@ -291,7 +300,7 @@ class GX30_Home {
   <?php endif; ?>
   <div class="servizio">
     <a href="<?php echo $menu; ?>">Il menu</a>
-    <?php if (class_exists('Gauguin_Gift_Cards')): // pagine del plugin ordini, solo se c'è la versione che le disegna ?><a href="<?php echo esc_url(Gauguin_Gift_Cards::page_url()); ?>">Buoni regalo</a><?php endif; ?>
+    <?php if (self::buoni_on()): // pagina del plugin ordini, solo se i buoni sono accesi ?><a href="<?php echo esc_url(Gauguin_Gift_Cards::page_url()); ?>">Buoni regalo</a><?php endif; ?>
     <?php if (class_exists('Gauguin_Groups')): ?><a href="<?php echo esc_url(Gauguin_Groups::page_url()); ?>">Feste e gruppi</a><?php endif; ?>
     <?php if ($phone): ?><a href="tel:<?php echo esc_attr($tel); ?>"><?php echo esc_html($phone); ?></a><?php endif; ?>
     <?php if ($maps): ?><a class="mappa" href="<?php echo esc_url($maps); ?>" target="_blank" rel="noopener">Come arrivare</a><?php endif; ?>
@@ -346,7 +355,7 @@ class GX30_Home {
 </section>
 <?php endif; ?>
 
-<?php if (class_exists('Gauguin_Gift_Cards')): ?>
+<?php if (self::buoni_on()): ?>
 <section class="banda appare">
   <div class="foto"><?php self::media_photo('https://www.gauguin.it/wp-content/uploads/2024/06/Gaugen-116-scaled.jpg', 'Due birre alla spina appena servite, pronte per un brindisi'); ?></div>
   <div class="parole">

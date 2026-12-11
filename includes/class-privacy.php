@@ -85,7 +85,7 @@ class GX30_Privacy {
   <header class="legale-testa">
     <p class="occhiello">Informativa</p>
     <h1>Privacy <em>e cookie</em></h1>
-    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, compri un buono regalo, ci chiedi una festa, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente statistiche di terzi, e offerte via email solo se ce lo chiedi tu.</p>
+    <p class="legale-intro">Quali dati ci lasci quando ordini, prenoti, <?php if (GX30_Home::buoni_on()) echo 'compri un buono regalo, '; ?>ci chiedi una festa, ci racconti un ricordo o rispondi al nostro sondaggio, cosa ne facciamo e per quanto li teniamo. In breve: solo quello che serve, niente statistiche di terzi, e offerte via email solo se ce lo chiedi tu.</p>
     <p class="legale-data">Aggiornata il <?php echo esc_html(self::UPDATED); ?></p>
   </header>
 
@@ -132,6 +132,7 @@ class GX30_Privacy {
           <dt>Approfondisci</dt><dd><a href="https://stripe.com/it/privacy" target="_blank" rel="noopener">Informativa di Stripe</a></dd>
         </dl>
       </div>
+      <?php if (GX30_Home::buoni_on()): ?>
       <div class="voce" id="buoni">
         <h3>I buoni regalo</h3>
         <p>Nome, email e telefono di chi compra il buono e, solo se li scrivi, il nome e l'email di chi lo riceve e il messaggio sul buono. Teniamo anche il codice, l'importo, quanto ne è stato speso e quando. Insieme all'acquisto registriamo l'indirizzo IP da cui arriva.</p>
@@ -141,6 +142,7 @@ class GX30_Privacy {
           <dt>Per quanto</dt><dd>Fino a 2 anni dopo la scadenza del buono, poi nomi, email, telefono e messaggio si cancellano da soli. Codice e importi restano per la contabilità. Gli acquisti non pagati si cancellano dopo 7 giorni.</dd>
         </dl>
       </div>
+      <?php endif; ?>
       <div class="voce" id="gruppi">
         <h3>Le richieste per feste e gruppi</h3>
         <p>Nome, telefono, email, giorno, numero di persone, l'occasione e le note che ci lasci. Registriamo anche l'indirizzo IP da cui arriva la richiesta.</p>
@@ -187,7 +189,7 @@ class GX30_Privacy {
       </div>
       <div class="voce">
         <h3>Se ci scrivi o ci chiami</h3>
-        <p>Usiamo i tuoi recapiti solo per risponderti. Oltre alle conferme di ordini e prenotazioni e alle email dei buoni regalo ricevi solo le due email descritte qui sopra: <strong>niente newsletter</strong>, niente liste vendute o comprate.</p>
+        <p>Usiamo i tuoi recapiti solo per risponderti. Oltre alle conferme di ordini e prenotazioni<?php if (GX30_Home::buoni_on()) echo ' e alle email dei buoni regalo'; ?> ricevi solo le due email descritte qui sopra: <strong>niente newsletter</strong>, niente liste vendute o comprate.</p>
       </div>
     </div>
   </section>
